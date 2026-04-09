@@ -15,14 +15,13 @@ Key difference from v7:
 """
 import time
 import config
-from game.screen import GameScreen
-from game.actions import GameActions
-from perception.ocr import GameOCR
-from perception.screen_analyzer import FastScreenAnalyzer
-from core.state_machine import GameFSM, GameState
-from core.world_model import WorldModel
-from core.workflow_engine import WorkflowEngine
-from brain.claude_vision import ClaudeVision
+from agent.adb import GameScreen, GameActions
+from ocr import GameOCR
+from screen_analyzer import FastScreenAnalyzer
+from state_machine import GameFSM, GameState
+from world_model import WorldModel
+from workflow_engine import WorkflowEngine
+from prompts import ClaudeVision
 
 
 # Building name mapping: game knowledge → coordinate_map
@@ -305,7 +304,7 @@ class V8Engine:
     def _pick_next_upgrade(self) -> str:
         """Use TC prerequisites to pick the most important upgrade."""
         try:
-            from game.knowledge import TC_PREREQUISITES
+            from knowledge import TC_PREREQUISITES
         except ImportError:
             return "town_center"
 

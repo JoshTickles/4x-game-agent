@@ -128,7 +128,7 @@ class BuildingFinder:
         self._reset_camera()
 
         # Strategy 3: Default coordinates with spiral (after camera reset)
-        from perception.coordinate_map import BUILDINGS as DEFAULT_COORDS
+        from coordinate_map import BUILDINGS as DEFAULT_COORDS
         if building_name in DEFAULT_COORDS:
             base_x, base_y = DEFAULT_COORDS[building_name]
             self.log(f"FINDER: Defaults ({base_x}, {base_y}) + spiral")
@@ -158,7 +158,7 @@ class BuildingFinder:
         and back to city view. This resets the camera to the default
         position centered on TC, making building coordinates predictable.
         """
-        from perception.coordinate_map import TABS
+        from coordinate_map import TABS
         self.log("FINDER: Resetting camera (world→city)")
 
         # Tap "World" tab to leave city view
@@ -351,7 +351,7 @@ class BuildingFinder:
 
     def _close_building_menu(self):
         """Close a building menu and return to city view."""
-        from perception.coordinate_map import BUILDING_MENU
+        from coordinate_map import BUILDING_MENU
         x, y = BUILDING_MENU["close_building"]
         self.actions.tap(x, y, "close_menu")
         time.sleep(1.0)

@@ -12,9 +12,21 @@ class LLMVision:
 
     def __init__(self, provider: str = "anthropic", api_key: str = None):
         self.provider = provider
-        if provider == "anthropic":
-            import anthropic
-            self.client = anthropic.Anthropic(api_key=api_key)
+        import anthropic
+        if provider == "bedrock":
+            import os
+            self.client = anthropic.AnthropicBedrock(
+                aws_region=os.environ.get("AWS_REGION", "us-west-2"),
+            )
+        elif provider == "anthropic":
+            if api_key:
+                self.client = anthropic.Anthropic(api_key=api_key)
+            else:
+                # No API key — fall back to Bedrock
+                import os
+                self.client = anthropic.AnthropicBedrock(
+                    aws_region=os.environ.get("AWS_REGION", "us-west-2"),
+                )
         else:
             raise ValueError(f"Unsupported provider: {provider}")
         self.call_count = 0

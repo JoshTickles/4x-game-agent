@@ -1,7 +1,8 @@
 import anthropic
 import json
+import os
 import config
-from brain.strategy import STRATEGY_KNOWLEDGE, GameStateMemory
+from strategy import STRATEGY_KNOWLEDGE, GameStateMemory
 
 # ─── STRATEGIC PROMPT (Sonnet, every ~60s) ───────────────────────
 # Decides WHAT to do. Returns a goal + assessment.
@@ -65,9 +66,15 @@ Return ONLY valid JSON (no explanation):
 
 class ClaudeVision:
     def __init__(self, api_key=None):
-        self.client = anthropic.Anthropic(
-            api_key=api_key or config.ANTHROPIC_API_KEY
-        )
+        # Use Bedrock if no direct API key is set
+        if api_key or config.ANTHROPIC_API_KEY:
+            self.client = anthropic.Anthropic(
+                api_key=api_key or config.ANTHROPIC_API_KEY
+            )
+        else:
+            self.client = anthropic.AnthropicBedrock(
+                aws_region=os.environ.get("AWS_REGION", "us-west-2"),
+            )
         self.call_count = 0
         self.memory = GameStateMemory()
 

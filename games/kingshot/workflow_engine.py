@@ -14,13 +14,13 @@ v10 improvements (ROK bot + BuildingFinder):
 """
 import time
 import config
-from perception.coordinate_map import (
+from coordinate_map import (
     TABS, POPUP, BUILDINGS, BUILDING_MENU, TRAINING,
     ALLIANCE, CONQUEST, HERO, CLAIM, RESOURCE_SWEEP,
 )
-from core.reflection import ReflectionLog
-from perception.template_match import TemplateMatcher
-from perception.building_finder import BuildingFinder
+from agent.reflection import ReflectionLog
+from agent.template_match import TemplateMatcher
+from building_finder import BuildingFinder
 
 
 class WorkflowEngine:
@@ -38,7 +38,7 @@ class WorkflowEngine:
         self.reflection = ReflectionLog(log_fn)
 
         # Building detection: template matching + exploration
-        self.template_matcher = TemplateMatcher(log_fn)
+        self.template_matcher = TemplateMatcher("templates", log_fn)
         self.building_finder = BuildingFinder(
             screen, actions, ocr, self.template_matcher,
             world_model, log_fn,
@@ -368,7 +368,7 @@ class WorkflowEngine:
             return False
 
         # Tap right-panel notification areas
-        from perception.coordinate_map import RIGHT_PANEL
+        from coordinate_map import RIGHT_PANEL
         for name, (rx, ry) in RIGHT_PANEL.items():
             self.actions.tap(rx, ry, f"red_dot:{name}")
             time.sleep(0.5)

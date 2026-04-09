@@ -2,13 +2,14 @@
 # All game-specific settings in one place.
 
 # LLM Models
-strategic_model: "claude-sonnet-4-20250514"   # Big-picture review (~every 30 min)
-tactical_model: "claude-haiku-4-5-20251001"   # Step-by-step fallback (cheap)
+# Bedrock model IDs (falls back to direct Anthropic API if ANTHROPIC_API_KEY is set)
+strategic_model: "us.anthropic.claude-sonnet-4-20250514-v1:0"   # Big-picture review (~every 30 min)
+tactical_model: "us.anthropic.claude-haiku-4-5-20251001-v1:0"   # Step-by-step fallback (cheap)
 strategic_max_tokens: 1500
 tactical_max_tokens: 300
 
 # ADB Device
-adb_device: "emulator-5554"
+adb_device: "localhost:5555"
 
 # Timing (seconds)
 tap_delay: 0.08           # Between rapid taps
